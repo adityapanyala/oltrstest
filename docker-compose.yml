@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  web:
+    image: oltrs-app
+    ports:
+      - "8090:8080"
+    depends_on:
+      - mysql
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: Sanjeeva7
+      MYSQL_DATABASE: university
+    ports:
+      - "3309:3306"
